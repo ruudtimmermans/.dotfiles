@@ -23,15 +23,15 @@
     "servers": {
       "context7": {
         "type": "remote",
-        "url": "https://context7.com"
-      },
-      "svelte": {
-        "type": "remote",
-        "url": "https://svelte.dev"
+        "url": "https://mcp.context7.com/mcp"
       },
       "superlogical": {
         "type": "remote",
-        "url": "https://superlogical.com"
+        "url": "https://www.superlogical.com/rex/community-mcp"
+      },
+      "svelte": {
+        "type": "remote",
+        "url": "https://mcp.svelte.dev/mcp"
       },
       "laravelBoost": {
         "type": "local",
