@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# --- Secrets / auth (never commit) ---
+github-copilot/
+webflow/
+configstore/
+directus-template-cli/
+@oclif/
+opencode/service.json
+.env
+.env.*
+*.pem
+*.key
+auth.json
+oauth.json
+
+# --- Caches, history, generated state ---
+intelephense/
+raycast/
+psysh/
+cagent/
+jgit/
+simple-update-notifier/
+
+# --- Dependencies / lockfiles ---
+node_modules/
+opencode/bun.lock
+opencode/package-lock.json
+
+# --- Zed: binary DB and backups ---
+zed/prompts/
+zed/settings_backup.json

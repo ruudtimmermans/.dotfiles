@@ -1,0 +1,23 @@
+background-opacity      = 0.90
+background-blur         = 16
+background-blur-radius  = 20
+window-decoration       = true
+macos-titlebar-style     = hidden
+#theme                   = Ayu Mirage
+theme                   = Mellow
+#theme                   = Aura
+#theme                    = Rose Pine Moon
+#theme                   = Everforest Dark Hard
+#theme                   = Dracula
+window-padding-color    = background
+window-padding-x        = 10,10
+window-padding-y        = 10,10
+font-family             = "Geist Mono"
+adjust-cell-height      = 1
+keybind                 = option+r=reload_config
+keybind                 = option+up=new_split:up
+keybind                 = option+down=new_split:down
+keybind                 = option+left=new_split:left
+keybind                 = option+right=new_split:right
+keybind                 = global:cmd+shift+backquote=toggle_visibility
+keybind                 = global:cmd+backquote=toggle_quick_terminal

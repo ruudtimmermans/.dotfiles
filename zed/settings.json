@@ -1,0 +1,540 @@
+{
+  // ─── Appearance & Theme ───────────────────────────────────────────────────────
+
+  "diff_view_style": "split",
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Zedokai Darker (Filter Spectrum)",
+  },
+  "icon_theme": {
+    "mode": "light",
+    "light": "Symbols Icon Theme",
+    "dark": "Symbols Icon Theme",
+  },
+
+  "theme_overrides": {
+    "Rosé Pine Moon": {
+      "players": [
+        { "cursor": "#e0def4", "background": "#e0def4", "selection": "#e0def466" },
+        { "cursor": "#9ccfd8", "background": "#9ccfd8", "selection": "#9ccfd844" },
+        { "cursor": "#c4a7e7", "background": "#c4a7e7", "selection": "#c4a7e744" },
+        { "cursor": "#31748f", "background": "#31748f", "selection": "#31748f44" },
+        { "cursor": "#eb6f92", "background": "#eb6f92", "selection": "#eb6f9244" }
+      ]
+    }
+  },
+
+  // Title Bar
+  "title_bar": {
+    "show_branch_status_icon": false,
+    "show_user_picture": false,
+    "show_sign_in": false,
+    "show_user_menu": false,
+    "show_onboarding_banner": false,
+    "show_branch_name": false,
+    "show_project_items": true,
+  },
+
+  // Tabs
+  "tabs": {
+    "show_diagnostics": "errors",
+    "file_icons": true,
+    "git_status": true,
+  },
+  "tab_bar": {
+    "show_nav_history_buttons": false,
+  },
+
+  // Toolbar & Status Bar
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false,
+    "selections_menu": false,
+  },
+  "status_bar": {
+    "active_language_button": true,
+    "cursor_position_button": false,
+  },
+
+  // Panels & Buttons
+  "project_panel": {
+    "show_diagnostics": "errors",
+    "diagnostic_badges": true,
+    "git_status_indicator": false,
+    "default_width": 280,
+    "hide_root": true,
+    "auto_fold_dirs": false,
+    "dock": "right",
+    "starts_open": false,
+    "sticky_scroll": true,
+    "button": false,
+    "scrollbar": {
+      "show": "never",
+    },
+  },
+  "git_panel": {
+    "group_by": "status",
+    "fallback_branch_name": "develop",
+    "file_icons": true,
+    "show_count_badge": true,
+    "dock": "right",
+    "tree_view": true,
+    "status_style": "icon",
+  },
+  "outline_panel": {
+    "dock": "right",
+    "button": false,
+  },
+  "collaboration_panel": {
+    "dock": "right",
+    "button": false,
+  },
+  "debugger": {
+    "button": false,
+  },
+  "search": {
+    "button": false,
+  },
+
+  // ─── Fonts ────────────────────────────────────────────────────────────────────
+
+  // UI Font
+  "ui_font_family": ".ZedSans",
+  "ui_font_size": 16,
+
+  // Buffer Font
+  "buffer_font_family": "Geist Mono",
+  "buffer_font_size": 13,
+  "buffer_font_weight": 300.0,
+  "buffer_line_height": "standard",
+
+  // ─── Layout ───────────────────────────────────────────────────────────────────
+
+  "centered_layout": {
+    "left_padding": 0.15,
+    "right_padding": 0.15,
+  },
+
+  "minimap": {
+    "max_width_columns": 80,
+    "show": "never",
+  },
+
+  "scrollbar": {
+    "axes": {
+      "horizontal": false,
+      "vertical": false,
+    },
+  },
+
+  // ─── Editor ───────────────────────────────────────────────────────────────────
+
+  "base_keymap": "VSCode",
+  "tab_size": 2,
+  "wrap_guides": [80, 120],
+  "show_wrap_guides": false,
+
+  "auto_indent": "syntax_aware",
+  "format_on_save": "off",
+  "formatter": ["prettier", { "code_action": "source.fixAll.eslint" }],
+  "use_on_type_format": true,
+  "semantic_tokens": "combined",
+
+  "sticky_scroll": {
+    "enabled": true,
+  },
+
+  "extend_comment_on_newline": false,
+  "inline_code_actions": true,
+
+  "inlay_hints": {
+    "show_other_hints": false,
+    "show_parameter_hints": false,
+    "show_type_hints": false,
+    "show_value_hints": false,
+  },
+
+  "gutter": {
+    "folds": true,
+    "breakpoints": false,
+    "runnables": false,
+    "line_numbers": true,
+  },
+
+  "cursor_blink": false,
+  "cursor_shape": "bar",
+
+  "horizontal_scroll_margin": 1,
+  "vertical_scroll_margin": 1,
+  "line_indicator_format": "short",
+
+  "indent_guides": {
+    "active_line_width": 1,
+    "background_coloring": "disabled",
+    "enabled": true,
+    "line_width": 1,
+    "coloring": "indent_aware",
+  },
+
+  "when_closing_with_no_tabs": "keep_window_open",
+
+  // ─── AI / Agent ───────────────────────────────────────────────────────────────
+
+  "cli_default_open_behavior": "existing_window",
+
+  "agent_servers": {
+    "github-copilot-cli": {
+      "type": "registry",
+    },
+  },
+
+  "edit_predictions": {
+    "provider": "copilot",
+    "mode": "subtle",
+  },
+
+  "drag_and_drop_selection": {
+    "enabled": false,
+  },
+
+  "agent": {
+    "threads_sidebar": {
+      "position": "left",
+      "auto_open": false
+    },
+    "inline_assistant_model": {
+      "provider": "copilot_chat",
+      "model": "gpt-5.3-codex",
+      "enable_thinking": false
+    },
+    "default_model": {
+      "effort": "high",
+      "provider": "copilot_chat",
+      "model": "claude-sonnet-5.5",
+      "enable_thinking": true
+    },
+    "default_profile": "write",
+    "tool_permissions": {
+      "tools": {
+        "create_directory": {
+          "always_allow": [
+            {
+              "pattern": "^bluedragon-website-sveltekit/healthcare/src/routes/"
+            }
+          ]
+        },
+        "delete_path": {
+          "always_allow": [
+            {
+              "pattern": "^seen-keukens-superkeukens-exclusieve-website/database/migrations/"
+            },
+            {
+              "pattern": "^seen-keukens-superkeukens-exclusieve-website/resources/views/blocks/"
+            }
+          ]
+        },
+        "move_path": {
+          "default": "allow"
+        },
+        "fetch": {
+          "default": "allow"
+        },
+        "terminal": {
+          "default": "allow",
+          "always_allow": [
+            {
+              "pattern": "^grep\\b"
+            },
+            {
+              "pattern": "^head\\b"
+            },
+            {
+              "pattern": "^sed\\b"
+            },
+            {
+              "pattern": "^pnpm\\s+build:widget(\\s|$)"
+            },
+            {
+              "pattern": "^pnpm\\s+build(\\s|$)"
+            },
+            {
+              "pattern": "^curl\\b"
+            },
+            {
+              "pattern": "^pnpm\\s+check(\\s|$)"
+            },
+            {
+              "pattern": "^php\\b"
+            },
+            {
+              "pattern": "^git\\b"
+            },
+            {
+              "pattern": "^pnpm\\b"
+            },
+            {
+              "pattern": "^docker\\s+compose(\\s|$)"
+            },
+            {
+              "pattern": "^python3\\b"
+            },
+            {
+              "pattern": "^wc\\b"
+            }
+          ],
+        },
+      },
+    },
+    "default_width": 360.0,
+    "flexible": true,
+    "dock": "left",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+
+  // ─── Formatting ───────────────────────────────────────────────────────────────
+
+  "prettier": {
+    "printWidth": 10000,
+    "singleAttributePerLine": false,
+    "bracketSameLine": true,
+    "singleQuote": true,
+    "allowed": true,
+  },
+
+  // ─── Git ──────────────────────────────────────────────────────────────────────
+
+  "git": {
+    "blame": {
+      "show_avatar": true,
+    },
+    "inline_blame": {
+      "location": "inline",
+      "padding": 5,
+      "enabled": true,
+      "delay_ms": 500,
+      "show_commit_summary": true,
+    },
+  },
+  "git_hosting_providers": [
+      {
+        "provider": "gitlab",
+        "name": "Bluedragon GitLab",
+        "base_url": "https://git.bluedragon.nl"
+      }
+    ],
+
+  // ─── Terminal ─────────────────────────────────────────────────────────────────
+
+  "terminal": {
+    "button": false,
+    "default_height": 320,
+    "font_size": 13,
+    "font_family": "Geist Mono",
+    "cursor_shape": "bar",
+    "env": {
+      "Q_NEW_SESSION": "1",
+    },
+  },
+
+  // ─── Search & Finder ──────────────────────────────────────────────────────────
+
+  "file_finder": {
+    "modal_max_width": "large",
+  },
+
+  // ─── Languages ────────────────────────────────────────────────────────────────
+
+  "languages": {
+    "JavaScript": {
+      "formatter": "prettier",
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+    },
+    "TypeScript": {
+      "formatter": "prettier",
+      "format_on_save": "on",
+      "show_edit_predictions": true,
+      "hard_tabs": true,
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+    },
+    "TSX": {
+      "formatter": "prettier",
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+    },
+    "JSON": {
+      "formatter": "prettier",
+      "format_on_save": "on",
+    },
+    "HTML": {
+      "formatter": "prettier",
+      "format_on_save": "on",
+    },
+    "CSS": {
+      "formatter": "prettier",
+      "format_on_save": "on",
+    },
+    "SCSS": {
+      "formatter": "prettier",
+      "format_on_save": "on",
+    },
+    "Svelte": {
+      "formatter": "prettier",
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true,
+      },
+    },
+    "PHP": {
+      "tab_size": 4,
+      "hard_tabs": true,
+      "format_on_save": "off",
+      // "document_symbols": "on",
+      "language_servers": ["intelephense", "!phpactor", "..."]
+    },
+    "Blade": {
+      "tab_size": 4,
+      "hard_tabs": true,
+      "format_on_save": "off",
+      "semantic_tokens": "combined",
+      // "document_symbols": "on",
+      "language_servers": ["intelephense", "!phpactor", "..."]
+    },
+  },
+
+  // ─── LSP ──────────────────────────────────────────────────────────────────────
+
+  "lsp": {
+    "laravel-lsp": {
+      "settings": {
+        "autoCompleteDebounce": 150,
+        "blade": {
+          "directiveSpacing": false
+        },
+        "diagnostics": {
+          "severity": "warning"
+        }
+      }
+    },
+    "intelephense": {
+      "settings": {
+        "intelephense.files.associations": ["*.php", "*.blade.php"],
+        "intelephense.stubs": [
+          "apache",
+          "bcmath",
+          "bz2",
+          "calendar",
+          "com_dotnet",
+          "Core",
+          "ctype",
+          "curl",
+          "date",
+          "dba",
+          "dom",
+          "enchant",
+          "exif",
+          "FFI",
+          "fileinfo",
+          "filter",
+          "fpm",
+          "ftp",
+          "gd",
+          "gettext",
+          "gmp",
+          "hash",
+          "iconv",
+          "imap",
+          "intl",
+          "json",
+          "ldap",
+          "libxml",
+          "mbstring",
+          "meta",
+          "mysqli",
+          "oci8",
+          "odbc",
+          "openssl",
+          "pcntl",
+          "pcre",
+          "PDO",
+          "pdo_ibm",
+          "pdo_mysql",
+          "pdo_pgsql",
+          "pdo_sqlite",
+          "pgsql",
+          "Phar",
+          "posix",
+          "pspell",
+          "readline",
+          "Reflection",
+          "session",
+          "shmop",
+          "SimpleXML",
+          "snmp",
+          "soap",
+          "sockets",
+          "sodium",
+          "SPL",
+          "sqlite3",
+          "standard",
+          "superglobals",
+          "sysvmsg",
+          "sysvsem",
+          "sysvshm",
+          "tidy",
+          "tokenizer",
+          "xml",
+          "xmlreader",
+          "xmlrpc",
+          "xmlwriter",
+          "xsl",
+          "Zend OPcache",
+          "zip",
+          "zlib"
+        ]
+      }
+    }
+  },
+
+  // ─── File Types ───────────────────────────────────────────────────────────────
+
+  "file_types": {
+    "Blade": ["blade.php"],
+    "Dockerfile": ["Dockerfile", "Dockerfile.*"],
+  },
+
+  // ─── File Exclusions ──────────────────────────────────────────────────────────
+
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/build",
+    "**/.next",
+    "**/.nuxt",
+    "**/.output",
+    "**/.svelte-kit",
+    "**/coverage",
+    "**/.cache",
+    "**/.DS_Store",
+  ],
+
+  // ─── Session ──────────────────────────────────────────────────────────────────
+
+  "session": {
+    "trust_all_worktrees": true,
+  },
+
+  // ─── Privacy ──────────────────────────────────────────────────────────────────
+
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+}
