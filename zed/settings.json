@@ -199,6 +199,11 @@
   },
 
   "agent": {
+    "commit_message_model": {
+      "provider": "copilot_chat",
+      "model": "claude-haiku-5.5",
+      "enable_thinking": false
+    },
     "sandbox_permissions": {
       "network_hosts": [
         "opencode.ai",
