@@ -10,7 +10,6 @@
     "volume": 0.4
   },
   "session": {
-    "verbosity": "low",
     "permissions": "prompt"
   },
   "diffs": {
