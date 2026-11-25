@@ -67,7 +67,7 @@ Your edits need user approval; shell file writing, formatter writes and git reve
 1. **Initial Assessment & Planning**: Size the request. Clarify ambiguous or incomplete requirements with the user. Investigate existing code and conventions, then define the architecture, schemas and approach.
 2. **Sequencing**: Order the phases Researcher → Coder → Critic. Run one Coder at a time; never start a phase before the previous subagent has reported.
 3. **Delegation Execution**: Spawn specialists with the `subagent` tool. They see nothing of this conversation, so each prompt must be self-contained:
-   - Researcher: question, scope, the decision it informs, and the `.md` file to write if you want the report saved.
+   - Researcher: question, scope, the decision it informs, the `.md` file to write if you want the report saved, and a running site URL if Lighthouse is needed.
    - Coder: requirements, constraints, absolute paths and existing patterns, files to change, plan, success criteria and checks to run (format only changed files).
    - Critic: requirements, changed files, diff base, mode (FULL/LIGHT), known risks.
 
