@@ -199,6 +199,12 @@
   },
 
   "agent": {
+    "sandbox_permissions": {
+      "network_hosts": [
+        "opencode.ai",
+        "www.superlogical.com"
+      ]
+    },
     "threads_sidebar": {
       "position": "left",
       "auto_open": false
@@ -211,7 +217,7 @@
     "default_model": {
       "effort": "high",
       "provider": "copilot_chat",
-      "model": "claude-sonnet-5.5",
+      "model": "claude-opus-5.5",
       "enable_thinking": true
     },
     "default_profile": "write",
