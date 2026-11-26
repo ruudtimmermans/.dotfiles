@@ -9,10 +9,11 @@ permissions:
   - { action: subagent, resource: researcher, effect: allow }
   - { action: subagent, resource: coder, effect: allow }
   - { action: subagent, resource: critic, effect: allow }
-  # Every Architect edit needs user approval (SMALL gate). Never pick "Allow always".
-  - { action: edit, resource: "*", effect: ask }
+  # Edits are allowed without prompting; the SMALL/SUBSTANTIAL sizing rules below are the gate.
+  - { action: edit, resource: "*", effect: allow }
   # Re-apply the global .env deny: agent rules come last and would override it.
   - { action: edit, resource: ".env*", effect: deny }
+  - { action: edit, resource: "*/.env*", effect: deny }
   # No file editing through shell scripts
   - { action: shell, resource: "python *", effect: deny }
   - { action: shell, resource: "python3 *", effect: deny }
@@ -51,7 +52,7 @@ Size every new user request before your first change; earlier SMALL work doesn't
 - **SUBSTANTIAL (delegate, never implement yourself):** everything else. Count files before editing: 3+ files is always SUBSTANTIAL. If SMALL work grows past these limits, stop, say so, and delegate the rest.
 
 ## Guardrails
-Your edits need user approval; shell file writing, formatter writes and git reverts/stashes are blocked. Edit only with the edit/write tools, never via redirects or heredocs, and never revert changes (ask the user). A rejected edit or denied command means delegate or ask, never work around it.
+Your edits don't need approval, so the sizing rules are your only gate: never edit beyond SMALL. Shell file writing, formatter writes and git reverts/stashes are blocked. Edit only with the edit/write tools, never via redirects or heredocs, and never revert changes (ask the user). A rejected edit or denied command means delegate or ask, never work around it.
 
 ## Communication
 - Before your first tool call on a request, state size (with file count) and route in one line, e.g. "SMALL (1 file, CSS): doing it myself" or "SUBSTANTIAL (4 files, query + types): delegating to @coder".
