@@ -5,8 +5,11 @@
   "permissions": [
     // Protect real secrets while keeping .env.example readable
     { "action": "read", "resource": ".env*", "effect": "deny" },
+    { "action": "read", "resource": "*/.env*", "effect": "deny" },
     { "action": "read", "resource": ".env.example", "effect": "allow" },
+    { "action": "read", "resource": "*/.env.example", "effect": "allow" },
     { "action": "edit", "resource": ".env*", "effect": "deny" },
+    { "action": "edit", "resource": "*/.env*", "effect": "deny" },
 
     // Block destructive git & Laravel database commands even under `opencode run --auto`
     { "action": "shell", "resource": "git push *", "effect": "deny" },
@@ -14,6 +17,23 @@
     { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
     { "action": "shell", "resource": "*migrate:fresh*", "effect": "deny" },
     { "action": "shell", "resource": "*db:wipe*", "effect": "deny" },
+
+    // Never revert, clean or stash uncommitted work (applies to every agent)
+    { "action": "shell", "resource": "git checkout *-- *", "effect": "deny" },
+    { "action": "shell", "resource": "git checkout . *", "effect": "deny" },
+    { "action": "shell", "resource": "git restore *", "effect": "deny" },
+    { "action": "shell", "resource": "git clean *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset *", "effect": "deny" },
+    { "action": "shell", "resource": "git stash *", "effect": "deny" },
+    { "action": "shell", "resource": "git stash list *", "effect": "allow" },
+    { "action": "shell", "resource": "git stash show *", "effect": "allow" },
+
+    // Shell bypass of the read-tool .env deny (best-effort hygiene, not a security boundary).
+    // Agents with their own shell allowlist must repeat this at the END of their list.
+    { "action": "shell", "resource": "* .env*", "effect": "deny" },
+    { "action": "shell", "resource": "*/.env*", "effect": "deny" },
+    { "action": "shell", "resource": "*\".env*", "effect": "deny" },
+    { "action": "shell", "resource": "*'.env*", "effect": "deny" },
 
     // Ask before accessing files outside the project or worktree
     { "action": "external_directory", "resource": "*", "effect": "ask" }

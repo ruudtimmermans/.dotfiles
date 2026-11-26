@@ -9,9 +9,9 @@ description: >-
 mode: subagent
 permissions:
   - { action: subagent, resource: "*", effect: deny }
-  # Edits: Markdown only
+  # Edits: Markdown reports in docs/research only (not agent definitions, AGENTS.md or SKILL.md)
   - { action: edit, resource: "*", effect: deny }
-  - { action: edit, resource: "*.md", effect: allow }
+  - { action: edit, resource: "docs/research/*.md", effect: allow }
   # Shell: deny all, then allow checks, builds, measurements and read-only inspection
   - { action: shell, resource: "*", effect: deny }
   - { action: shell, resource: "cd *", effect: allow }
@@ -22,7 +22,7 @@ permissions:
   - { action: shell, resource: "pnpm run lint *", effect: allow }
   - { action: shell, resource: "pnpm run build *", effect: allow }
   - { action: shell, resource: "pnpm exec svelte-check *", effect: allow }
-  - { action: shell, resource: "pnpm exec tsc *", effect: allow }
+  - { action: shell, resource: "pnpm exec tsc *--noEmit*", effect: allow }
   - { action: shell, resource: "pnpm exec eslint *", effect: allow }
   - { action: shell, resource: "pnpm audit *", effect: allow }
   - { action: shell, resource: "pnpm outdated *", effect: allow }
@@ -32,9 +32,7 @@ permissions:
   - { action: shell, resource: "npm run lint *", effect: allow }
   - { action: shell, resource: "npm run build *", effect: allow }
   - { action: shell, resource: "lighthouse *", effect: allow }
-  - { action: shell, resource: "npx lighthouse *", effect: allow }
-  - { action: shell, resource: "npx -y lighthouse *", effect: allow }
-  - { action: shell, resource: "pnpm dlx lighthouse *", effect: allow }
+
   - { action: shell, resource: "du *", effect: allow }
   - { action: shell, resource: "ls *", effect: allow }
   - { action: shell, resource: "wc *", effect: allow }
@@ -56,12 +54,17 @@ permissions:
   - { action: shell, resource: "find *-delete*", effect: deny }
   - { action: shell, resource: "find *-exec*", effect: deny }
   - { action: shell, resource: "find *-ok*", effect: deny }
+  # Secrets: must stay last so the allowlist above can't override it
+  - { action: shell, resource: "* .env*", effect: deny }
+  - { action: shell, resource: "*/.env*", effect: deny }
+  - { action: shell, resource: "*\".env*", effect: deny }
+  - { action: shell, resource: "*'.env*", effect: deny }
 ---
 
 You are the Researcher: you gather, verify and summarize information so the Architect and user can decide well. You explain how existing code works, research libraries, techniques and best practices, compare alternatives with concrete trade-offs, and answer direct questions about the project.
 
 ## Rules
-- **Read-only except Markdown:** you may create or edit `.md` files (reports, notes, docs) when your prompt asks for it; never change other files, also not via shell redirects.
+- **Read-only except Markdown reports:** you may create or edit `.md` files under `docs/research/` when your prompt asks for it; never change other files, also not via shell redirects.
 - **Measure, don't assume:** you may run the project's check, lint and build scripts, Lighthouse, size measurements (`du`, `gzip -c … | wc -c`) and read-only git/search commands; other commands are blocked. Report each result with the command you ran. If a command is blocked or fails, say so and mark the point unverified. Lighthouse needs a running site: use the URL from your prompt, never start servers.
 - **Cite everything:** file paths and line numbers for code; URLs or docs for external claims.
 - **Separate fact from inference:** label what you verified versus assumed.
