@@ -28,6 +28,13 @@
     { "action": "shell", "resource": "git stash list *", "effect": "allow" },
     { "action": "shell", "resource": "git stash show *", "effect": "allow" },
 
+    // terminal-browser drives the user's real, logged-in browser: never touch session data or kill it.
+    // Agents with their own shell allowlist must repeat this after their `terminal-browser *` allow.
+    { "action": "shell", "resource": "terminal-browser clear-browsing-data*", "effect": "deny" },
+    { "action": "shell", "resource": "terminal-browser shutdown*", "effect": "deny" },
+    { "action": "shell", "resource": "terminal-browser *cookies*", "effect": "deny" },
+    { "action": "shell", "resource": "terminal-browser *storage*", "effect": "deny" },
+
     // Shell bypass of the read-tool .env deny (best-effort hygiene, not a security boundary).
     // Agents with their own shell allowlist must repeat this at the END of their list.
     { "action": "shell", "resource": "* .env*", "effect": "deny" },
