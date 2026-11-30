@@ -1,79 +1,15 @@
+// Merge these keys into ~/.config/opencode/opencode.jsonc (do not replace your whole file).
+// MCP servers are NOT included here; keep the ones you already have.
 {
   "$schema": "https://opencode.ai/config.json",
-  "default_agent": "architect",
 
-  "permissions": [
-    // Protect real secrets while keeping .env.example readable
-    { "action": "read", "resource": ".env*", "effect": "deny" },
-    { "action": "read", "resource": "*/.env*", "effect": "deny" },
-    { "action": "read", "resource": ".env.example", "effect": "allow" },
-    { "action": "read", "resource": "*/.env.example", "effect": "allow" },
-    { "action": "edit", "resource": ".env*", "effect": "deny" },
-    { "action": "edit", "resource": "*/.env*", "effect": "deny" },
+  // Start every session in the lead.
+  "default_agent": "lead",
 
-    // Block destructive git & Laravel database commands even under `opencode run --auto`
-    { "action": "shell", "resource": "git push *", "effect": "deny" },
-    { "action": "shell", "resource": "git reset --hard*", "effect": "deny" },
-    { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
-    { "action": "shell", "resource": "*migrate:fresh*", "effect": "deny" },
-    { "action": "shell", "resource": "*db:wipe*", "effect": "deny" },
-
-    // Never revert, clean or stash uncommitted work (applies to every agent)
-    { "action": "shell", "resource": "git checkout *-- *", "effect": "deny" },
-    { "action": "shell", "resource": "git checkout . *", "effect": "deny" },
-    { "action": "shell", "resource": "git restore *", "effect": "deny" },
-    { "action": "shell", "resource": "git clean *", "effect": "deny" },
-    { "action": "shell", "resource": "git reset *", "effect": "deny" },
-    { "action": "shell", "resource": "git stash *", "effect": "deny" },
-    { "action": "shell", "resource": "git stash list *", "effect": "allow" },
-    { "action": "shell", "resource": "git stash show *", "effect": "allow" },
-
-    // terminal-browser drives the user's real, logged-in browser: never touch session data or kill it.
-    // Agents with their own shell allowlist must repeat this after their `terminal-browser *` allow.
-    { "action": "shell", "resource": "terminal-browser clear-browsing-data*", "effect": "deny" },
-    { "action": "shell", "resource": "terminal-browser shutdown*", "effect": "deny" },
-    { "action": "shell", "resource": "terminal-browser *cookies*", "effect": "deny" },
-    { "action": "shell", "resource": "terminal-browser *storage*", "effect": "deny" },
-
-    // Shell bypass of the read-tool .env deny (best-effort hygiene, not a security boundary).
-    // Agents with their own shell allowlist must repeat this at the END of their list.
-    { "action": "shell", "resource": "* .env*", "effect": "deny" },
-    { "action": "shell", "resource": "*/.env*", "effect": "deny" },
-    { "action": "shell", "resource": "*\".env*", "effect": "deny" },
-    { "action": "shell", "resource": "*'.env*", "effect": "deny" },
-
-    // Ask before accessing files outside the project or worktree
-    { "action": "external_directory", "resource": "*", "effect": "ask" }
-  ],
-
-  "mcp": {
-    "servers": {
-      "context7": {
-        "type": "remote",
-        "url": "https://mcp.context7.com/mcp"
-      },
-      "superlogical": {
-        "type": "remote",
-        "url": "https://www.superlogical.com/rex/community-mcp"
-      },
-      "svelte": {
-        "type": "remote",
-        "url": "https://mcp.svelte.dev/mcp"
-      },
-      "laravelBoost": {
-        "type": "local",
-        "command": [
-          "docker",
-          "compose",
-          "exec",
-          "-u",
-          "nginx",
-          "webserver",
-          "php",
-          "artisan",
-          "boost:mcp"
-        ]
-      }
-    }
-  }
+  // Optional: hide the built-in subagents so only the team is offered.
+  // `explore` has no MCP access, and `general` overlaps with backend/frontend.
+  // "agents": {
+  //   "general": { "disabled": true },
+  //   "explore": { "disabled": true }
+  // }
 }
