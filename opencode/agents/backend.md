@@ -2,7 +2,7 @@
 description: Laravel specialist. Builds and fixes routes, controllers, models, migrations, API resources, jobs and tests.
 mode: subagent
 color: "#3b82f6"
-model: github-copilot/gpt-6-luna#high
+model: github-copilot/gpt-6-luna#medium
 permissions:
   - action: subagent
     resource: "*"

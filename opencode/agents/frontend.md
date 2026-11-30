@@ -2,7 +2,7 @@
 description: Front-end specialist. Builds and fixes SvelteKit apps, Blade templates, CSS, JS and plain HTML/CSS/JS sites.
 mode: subagent
 color: "#f97316"
-model: github-copilot/gpt-6-luna#high
+model: github-copilot/gpt-6-luna#medium
 permissions:
   - action: subagent
     resource: "*"
