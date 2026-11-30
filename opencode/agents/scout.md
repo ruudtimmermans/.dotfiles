@@ -2,9 +2,7 @@
 description: Read-only researcher. Finds code, explains how it works, looks up Laravel, Svelte and library docs. Never edits.
 mode: subagent
 color: "#06b6d4"
-steps: 20
-# Model tier: CHEAP/FAST. Uncomment and set, e.g.:
-# model: anthropic/claude-haiku-5-5
+model: github-copilot/claude-haiku-5.5
 permissions:
   - action: subagent
     resource: "*"

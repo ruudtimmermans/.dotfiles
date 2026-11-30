@@ -2,9 +2,7 @@
 description: Front-end specialist. Builds and fixes SvelteKit apps, Blade templates, CSS, JS and plain HTML/CSS/JS sites.
 mode: subagent
 color: "#f97316"
-steps: 40
-# Model tier: CHEAP executor. The lead's plan carries the decisions. Uncomment and set, e.g.:
-# model: anthropic/claude-haiku-5-5
+model: github-copilot/gpt-6-luna#high
 permissions:
   - action: subagent
     resource: "*"

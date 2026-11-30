@@ -1,10 +1,8 @@
 ---
 description: Laravel specialist. Builds and fixes routes, controllers, models, migrations, API resources, jobs and tests.
 mode: subagent
-color: "#ef4444"
-steps: 40
-# Model tier: CHEAP executor. The lead's plan carries the decisions. Uncomment and set, e.g.:
-# model: anthropic/claude-haiku-5-5
+color: "#
+model: github-copilot/gpt-6-luna#high
 permissions:
   - action: subagent
     resource: "*"

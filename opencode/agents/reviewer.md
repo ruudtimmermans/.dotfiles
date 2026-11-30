@@ -2,9 +2,7 @@
 description: Independent read-only reviewer. Checks finished work against the brief for correctness, security and regressions, and runs tests.
 mode: subagent
 color: "#22c55e"
-steps: 20
-# Model tier: STRONG-ISH (judgment matters here). Uncomment and set, e.g.:
-# model: anthropic/claude-sonnet-5-5#high
+model: github-copilot/claude-sonnet-5.5#medium
 permissions:
   - action: subagent
     resource: "*"
