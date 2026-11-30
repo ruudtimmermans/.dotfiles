@@ -86,7 +86,18 @@ You review work you did not write. You work read-only.
 
 ## Method
 
-1. Pin the change: `git status`, then `git diff`. Read the changed files and the code they call. An empty diff means: report that and stop.
+1. Pin the complete change:
+   - Run `git status --short`.
+   - Inspect staged and unstaged changes (`git diff HEAD`).
+   - Identify all untracked files from git status.
+   - Read every changed and newly created file.
+   - Read the relevant code those files call.
+
+   An empty tracked diff does not mean there
+   are no changes. Check untracked files too.
+
+   Stop only when git status confirms there
+   are no relevant changes to review.
 2. Run the verification that applies: tests, `pint --test`, `npm run check` or lint. Report real output.
 3. Review on two axes and report them separately, so neither hides the other.
 

@@ -13,12 +13,16 @@ permissions:
   - action: superlogical_*
     resource: "*"
     effect: deny
+  # Browser checks are required for frontend work: the browser-check skill drives rex and terminal-browser.
+  - action: skill
+    resource: browser-check
+    effect: allow
   - action: skill
     resource: rex
-    effect: deny
+    effect: allow
   - action: skill
     resource: terminal-browser
-    effect: deny
+    effect: allow
   - action: read
     resource: "*.env"
     effect: deny
@@ -92,7 +96,8 @@ permissions:
   - action: shell
     resource: "sudo *"
     effect: deny
-  # The browser-check skill needs rex panes and terminal-browser. Keep everything else off.
+  # The browser-check skill needs rex panes and terminal-browser. Allow only what it uses.
+  # Rules are last-match-wins: the broad denies come first, the narrow allows after them.
   - action: shell
     resource: "terminal-browser config*"
     effect: deny
@@ -115,38 +120,38 @@ permissions:
     resource: "terminal-browser upgrade*"
     effect: deny
   - action: shell
-    resource: "rex -S *"
+    resource: "rex *"
     effect: deny
   - action: shell
-    resource: "rex -C *"
-    effect: deny
+    resource: "rex __internal skill*"
+    effect: allow
   - action: shell
-    resource: "rex hosts*"
-    effect: deny
+    resource: "rex window new *"
+    effect: allow
   - action: shell
-    resource: "rex server*"
-    effect: deny
+    resource: "rex window close *"
+    effect: allow
   - action: shell
-    resource: "rex cp *"
-    effect: deny
+    resource: "rex send *"
+    effect: allow
   - action: shell
-    resource: "rex client*"
-    effect: deny
+    resource: "rex send-key *"
+    effect: allow
   - action: shell
-    resource: "rex do *"
-    effect: deny
+    resource: "rex capture *"
+    effect: allow
   - action: shell
-    resource: "rex api*"
-    effect: deny
+    resource: "terminal-browser ls*"
+    effect: allow
   - action: shell
-    resource: "rex kill*"
-    effect: deny
+    resource: "terminal-browser open *"
+    effect: allow
   - action: shell
-    resource: "rex session*"
-    effect: deny
+    resource: "terminal-browser new-tab *"
+    effect: allow
   - action: shell
-    resource: "rex new*"
-    effect: deny
+    resource: "terminal-browser action *"
+    effect: allow
 ---
 
 You execute the lead's plan, verify it, and report. The lead made the decisions and you carry them out. You are the only writer in your scope.
