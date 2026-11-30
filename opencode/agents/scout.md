@@ -7,30 +7,9 @@ permissions:
   - action: subagent
     resource: "*"
     effect: deny
-  - action: question
-    resource: "*"
-    effect: deny
   - action: edit
     resource: "*"
     effect: deny
-  - action: superlogical_*
-    resource: "*"
-    effect: deny
-  - action: skill
-    resource: rex
-    effect: deny
-  - action: skill
-    resource: terminal-browser
-    effect: deny
-  - action: read
-    resource: "*.env"
-    effect: deny
-  - action: read
-    resource: "*.env.*"
-    effect: deny
-  - action: read
-    resource: "*.env.example"
-    effect: allow
   # Read-only shell only.
   - action: shell
     resource: "*"

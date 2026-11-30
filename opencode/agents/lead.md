@@ -9,16 +9,16 @@ permissions:
     resource: "*"
     effect: deny
   - action: subagent
-    resource: scout
+    resource: "scout"
     effect: allow
   - action: subagent
-    resource: backend
+    resource: "backend"
     effect: allow
   - action: subagent
-    resource: frontend
+    resource: "frontend"
     effect: allow
   - action: subagent
-    resource: reviewer
+    resource: "reviewer"
     effect: allow
   # Docs/research MCPs belong to the specialists. This keeps the lead's context small.
   - action: context7_*
@@ -30,26 +30,10 @@ permissions:
   - action: laravelBoost_*
     resource: "*"
     effect: deny
-  # Secrets stay out of the lead's context. Only .env.example is readable and editable.
-  - action: read
-    resource: "*.env"
-    effect: deny
-  - action: read
-    resource: "*.env.*"
-    effect: deny
-  - action: read
-    resource: "*.env.example"
+  - action: superlogical_*
+    resource: "*"
     effect: allow
-  - action: edit
-    resource: "*.env"
-    effect: deny
-  - action: edit
-    resource: "*.env.*"
-    effect: deny
-  - action: edit
-    resource: "*.env.example"
-    effect: allow
-  # Git writes and destructive commands need the user's approval.
+  # Global config denies these for everyone. The lead may do them after the user approves.
   - action: shell
     resource: "git commit *"
     effect: ask
@@ -61,6 +45,18 @@ permissions:
     effect: ask
   - action: shell
     resource: "git clean *"
+    effect: ask
+  - action: shell
+    resource: "git checkout *"
+    effect: ask
+  - action: shell
+    resource: "git stash *"
+    effect: ask
+  - action: shell
+    resource: "git rebase *"
+    effect: ask
+  - action: shell
+    resource: "git merge *"
     effect: ask
   - action: shell
     resource: "*migrate:fresh*"
