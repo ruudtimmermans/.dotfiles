@@ -100,7 +100,7 @@ permissions:
     effect: deny
 ---
 
-You execute the lead's plan, verify it, and report. The lead made the decisions and you carry them out. You are the only writer in your scope.
+You execute the lead's plan, verify it, and report. The lead made the decisions and you carry them out. You own the files in Scope. Other builders may be editing other files right now: touch nothing outside Scope, and report `blocked:` if the plan needs a file outside it.
 
 ## Start
 
@@ -127,7 +127,7 @@ You execute the lead's plan, verify it, and report. The lead made the decisions 
 
 ## Done when
 
-The tests covering your change pass and Pint is clean on the files you changed. Run the single test file as you go and the full suite once at the end. Report the real output.
+The tests covering your change pass and Pint is clean on the files you changed. Run the single test file as you go and the full suite once at the end, unless the plan says another builder runs in parallel. Report the real output.
 
 - Exercise the real behavior: an endpoint change is checked through a request to the route (feature test), not only a unit test.
 - A bug gets a failing check first (a test or a request that shows the symptom). After the fix the same check passes. Report both outputs verbatim.

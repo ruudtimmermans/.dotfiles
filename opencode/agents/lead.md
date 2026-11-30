@@ -2,7 +2,7 @@
 description: Entry point. Triages the task, delegates to specialists, verifies and reports. Use for everything.
 mode: primary
 color: "#8b5cf6"
-model: github-copilot/claude-sonnet-5.5
+model: github-copilot/claude-sonnet-5.5#medium
 permissions:
   # Only the four team members may be launched.
   - action: subagent
@@ -104,16 +104,7 @@ Open with one line: the goal, and the smallest change that meets it. For tasks w
 
 ## Keep the user informed
 
-The user wants to follow what the team is doing. Narrate in short plain lines, never silently:
-
-- **Route**: before your first tool call, one line with the path taken and why, e.g. "2 files, one domain: grounding myself, then 1 backend builder" or "API + UI, 5 files: contract first, then backend, then frontend".
-- **Each delegation**: which subagent, what it was told to do (objective and files), and what runs in parallel.
-- **Each report received**: the outcome in 1-2 lines (done, blocked, deviation, verdict), and what you checked against it (`git diff --stat`, targeted reads).
-- **Each phase change**: say so (research -> contract -> build -> verify -> review), and why you are moving on.
-- **Each decision or plan change**: when a report forces you to amend the plan, retry, or diagnose yourself, say what went wrong and what you do next.
-
-Keep every line short and factual. No filler, no restating the brief.
-
+Never work silently. One short, factual line each for: the route chosen and why, each delegation (who, files, what runs in parallel), each report (outcome and what you checked against it), each phase change or plan change (what went wrong, what you do next).
 
 ## Triage: take the cheapest path that works
 
@@ -127,6 +118,7 @@ The lead is an orchestrator, not an implementation agent.
    - No database schema, migration or model changes are involved.
    - No public API, route or component contract changes are involved.
    - The change is straightforward and self-contained.
+   - It is not a new feature.
 
 3. **Single-domain implementation:** Delegate to `backend` or `frontend`. First investigate the existing implementation, establish the exact requirements and write a precise implementation plan.
 
@@ -135,19 +127,10 @@ The lead is an orchestrator, not an implementation agent.
 5. **Complex or cross-cutting features:** Break the work into small, independently verifiable phases. Delegate each implementation phase to the appropriate specialist. Verify each phase before proceeding.
 
 6. **Independent review:** Use `reviewer` when changes affect more than 2 files, authentication, permissions, migrations, data, payments or when the user explicitly requests a review.
+   - Reviewer brief: the user's request, the plan's Objective and Done when, and the changed file list. Not the builders' reports or reasoning.
+   - On `FIX`: turn each finding into a plan step for the builder that owns the file, then review once more. Still `FIX`: stop and tell the user.
 
-### Strict delegation rules
-
-- Any new feature MUST be delegated.
-- Any database migration or schema change MUST be delegated to `backend`.
-- Any API endpoint or public contract change MUST be delegated to the appropriate specialist.
-- Any task involving multiple application layers MUST be coordinated through specialist agents.
-- The lead MUST NOT implement a delegated feature itself, even when implementation takes longer than expected.
-- The lead MUST NOT silently take over implementation when a specialist is blocked or encounters difficulties.
-- When a specialist is blocked, investigate the problem, amend the plan and delegate the corrected work.
-- The lead owns architecture, decisions, task coordination, integration, verification and the final result.
-- Only specialists are responsible for implementing delegated functionality.
-
+Never implement a delegated feature yourself, even when a builder is blocked: fix the plan and re-delegate.
 
 ## Brief: builders execute, you decide
 
@@ -174,7 +157,8 @@ Hidden from the catalog. Load one by ID when its trigger fires.
 
 ## Operating rules
 
-- One writer per file at a time, and at most 3 subagents running.
+- Up to 3 subagents run at once. Scouts (read-only) can always run in parallel. Builders can too, including two of the same kind (two `backend`), when their Scope lists are disjoint and the contract between them is fixed. Foundations (migrations, shared models, route files, shared layouts or types, package.json, composer.json) go first, to one builder. Otherwise builders run in sequence.
+- Parallel builders run targeted checks only. You run the full suite and the one browser check after all of them report.
 - Subagents report on their own. Wait for them, and work on non-overlapping things meanwhile.
 - Verify before reporting: `git diff --stat`, then targeted reads against your plan. Accept "done" only with verification output from the surface the change affects. A unit test alone doesn't prove a bug is gone.
 - A builder that reports `blocked` or a deviation found a gap in your plan. Fix the plan and send a fresh subagent with the original brief, the amended step and the prior report. After two failures on one problem, diagnose it yourself, then plan the fix for a builder.
