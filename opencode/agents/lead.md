@@ -30,6 +30,25 @@ permissions:
   - action: laravelBoost_*
     resource: "*"
     effect: deny
+  # Secrets stay out of the lead's context. Only .env.example is readable and editable.
+  - action: read
+    resource: "*.env"
+    effect: deny
+  - action: read
+    resource: "*.env.*"
+    effect: deny
+  - action: read
+    resource: "*.env.example"
+    effect: allow
+  - action: edit
+    resource: "*.env"
+    effect: deny
+  - action: edit
+    resource: "*.env.*"
+    effect: deny
+  - action: edit
+    resource: "*.env.example"
+    effect: allow
   # Git writes and destructive commands need the user's approval.
   - action: shell
     resource: "git commit *"

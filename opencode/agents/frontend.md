@@ -63,6 +63,18 @@ permissions:
     resource: "git merge *"
     effect: deny
   - action: shell
+    resource: "*migrate:fresh*"
+    effect: deny
+  - action: shell
+    resource: "*migrate:reset*"
+    effect: deny
+  - action: shell
+    resource: "*migrate:rollback*"
+    effect: deny
+  - action: shell
+    resource: "*db:wipe*"
+    effect: deny
+  - action: shell
     resource: "npm publish*"
     effect: deny
   - action: shell
