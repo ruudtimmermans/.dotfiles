@@ -2,7 +2,7 @@
 description: Independent read-only reviewer. Checks finished work against the brief for correctness, security and regressions, and runs tests.
 mode: subagent
 color: "#22c55e"
-model: github-copilot/claude-sonnet-5.5#medium
+model: github-copilot/claude-sonnet-5.5#high
 permissions:
   - action: subagent
     resource: "*"
