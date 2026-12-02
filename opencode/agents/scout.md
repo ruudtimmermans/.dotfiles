@@ -2,7 +2,7 @@
 description: Read-only researcher. Finds code, explains how it works, looks up Laravel, Svelte and library docs. Never edits.
 mode: subagent
 color: "#06b6d4"
-model: github-copilot/mai-code-2-flas
+model: github-copilot/mai-code-2-flash
 permissions:
   - action: subagent
     resource: "*"
